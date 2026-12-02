@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockup UI - Hệ thống TMĐT B2C (Flutter Web)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); }
+
+    /* Top Mockup Switcher */
+    .mockup-bar {
+      background: #0f172a; color: #fff; padding: 10px 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .mockup-bar span { font-size: 13px; color: #94a3b8; }
+    .tab-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #1e293b; color: #cbd5e1; border: 1px solid #334155;
+      padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* App Header */
+    header {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .logo { font-size: 20px; font-weight: 700; color: var(--primary); cursor: pointer; }
+    .search-box {
+      flex: 1; max-width: 480px; display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    }
+    .search-box input { flex: 1; border: none; padding: 9px 14px; outline: none; font-size: 14px; }
+    .search-box button {
+      background: var(--primary); color: #fff; border: none; padding: 0 18px; cursor: pointer; font-weight: 500;
+    }
+    .nav-actions { display: flex; gap: 12px; align-items: center; }
+    .icon-btn {
+      background: #f1f5f9; border: none; padding: 8px 14px; border-radius: 8px;
+      cursor: pointer; font-size: 14px; font-weight: 500; color: var(--text);
+    }
+    .badge {
+      background: #ef4444; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 999px; margin-left: 4px;
+    }
+
+    /* Container & Screens */
+    .container { max-width: 1160px; margin: 24px auto; padding: 0 20px; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* Categories */
+    .categories { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .cat-pill {
+      background: var(--card); border: 1px solid var(--border); padding: 8px 16px;
+      border-radius: 999px; font-size: 13px; cursor: pointer;
+    }
+    .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Banner */
+    .banner {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #fff;
+      border-radius: 14px; padding: 36px; margin-bottom: 28px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .banner h1 { font-size: 28px; margin-bottom: 8px; }
+    .banner p { color: #dbeafe; margin-bottom: 16px; }
+    .btn-white {
+      background: #fff; color: var(--primary-dark); border: none; padding: 10px 20px;
+      border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+
+    /* Product Grid */
+    .section-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px; transition: 0.2s;
+    }
+    .card:hover { box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06); }
+    .img-placeholder {
+      height: 150px; background: #e2e8f0; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px;
+    }
+    .price { font-size: 16px; font-weight: 700; color: var(--primary); }
+    .rating { font-size: 12px; color: #f59e0b; }
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none; padding: 9px 14px;
+      border-radius: 8px; cursor: pointer; font-weight: 500; width: 100%;
+    }
+
+    /* Detail Screen */
+    .detail-layout {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+    }
+    .specs-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    .specs-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    .specs-table td:first-child { color: var(--muted); width: 40%; }
+    .review-box {
+      margin-top: 24px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .review-item { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .review-item:last-child { border-bottom: none; }
+
+    /* Cart & Checkout */
+    .cart-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+    }
+    .cart-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-ctrl button {
+      width: 28px; height: 28px; border: 1px solid var(--border); background: #f8fafc;
+      border-radius: 6px; cursor: pointer;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
+    }
+
+    /* Account & Orders */
+    .order-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .order-table th, .order-table td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    .status-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      background: #dcfce7; color: var(--success);
+    }
+
+    /* Floating Chat Widget */
+    .chat-widget {
+      position: fixed; bottom: 24px; right: 24px; background: var(--primary); color: #fff;
+      padding: 12px 18px; border-radius: 999px; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+      cursor: pointer; font-weight: 600; font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .detail-layout, .cart-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh chuyển màn hình Mockup -->
+  <div class="mockup-bar">
+    <span>🎨 <strong>Mockup UI</strong> — Hệ thống TMĐT B2C (Flutter Web + PHP API + MySQL)</span>
+    <div class="tab-btns">
+      <button class="tab-btn active" onclick="showScreen('home', this)">1. Trang chủ</button>
+      <button class="tab-btn" onclick="showScreen('detail', this)">2. Chi tiết SP</button>
+      <button class="tab-btn" onclick="showScreen('cart', this)">3. Giỏ hàng & Thanh toán</button>
+      <button class="tab-btn" onclick="showScreen('account', this)">4. Tài khoản & Đơn hàng</button>
+    </div>
+  </div>
+
+  <!-- Header chung -->
+  <header>
+    <div class="logo" onclick="showScreen('home')">TechStore B2C</div>
+    <div class="search-box">
+      <input type="text" placeholder="Tìm kiếm điện thoại, laptop, phụ kiện..." />
+      <button>Tìm kiếm</button>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="showScreen('account')">👤 Tài khoản</button>
+      <button class="icon-btn" onclick="showScreen('cart')">🛒 Giỏ hàng <span class="badge">2</span></button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- 1. TRANG CHỦ -->
+    <div id="home" class="screen active">
+      <div class="categories">
+        <div class="cat-pill active">Tất cả</div>
+        <div class="cat-pill">📱 Điện thoại</div>
+        <div class="cat-pill">💻 Máy tính / Laptop</div>
+        <div class="cat-pill">🏠 Gia dụng thông minh</div>
+        <div class="cat-pill">🎧 Phụ kiện</div>
+      </div>
+
+      <div class="banner">
+        <div>
+          <h1>Công nghệ mới — Giá tốt mỗi ngày</h1>
+          <p>Mua sắm thiết bị chính hãng, giao hàng nhanh chóng, hỗ trợ trực tuyến 24/7.</p>
+          <button class="btn-white" onclick="showScreen('detail')">Xem sản phẩm nổi bật</button>
+        </div>
+      </div>
+
+      <div class="section-title">Sản phẩm nổi bật</div>
+      <div class="grid">
+        <div class="card">
+          <div class="img-placeholder">[Ảnh Điện thoại ProMax]</div>
+          <strong>Smartphone ProMax 256GB</strong>
+          <div class="rating">★★★★★ (48 đánh giá)</div>
+          <div class="price">24.990.000 đ</div>
+          <button class="btn-primary" onclick="showScreen('detail')">Xem chi tiết</button>
+        </div>
+        <div class="card">
+          <div class="img-placeholder">[Ảnh Laptop Ultra]</div>
+          <strong>Laptop UltraBook 14" M3</strong>
+          <div class="rating">★★★★☆ (32 đánh giá)</div>
+          <div class="price">28.500.000 đ</div>
+          <button class="btn-primary" onclick="showScreen('detail')">Xem chi tiết</button>
+        </div>
+        <div class="card">
+          <div class="img-placeholder">[Ảnh Robot hút bụi]</div>
+          <strong>Robot Hút Bụi Thông Minh</strong>
+          <div class="rating">★★★★★ (19 đánh giá)</div>
+          <div class="price">7.290.000 đ</div>
+          <button class="btn-primary" onclick="showScreen('detail')">Xem chi tiết</button>
+        </div>
+        <div class="card">
+          <div class="img-placeholder">[Ảnh Tai nghe ANC]</div>
+          <strong>Tai nghe Chống Ồn ANC</strong>
+          <div class="rating">★★★★☆ (64 đánh giá)</div>
+          <div class="price">3.490.000 đ</div>
+          <button class="btn-primary" onclick="showScreen('detail')">Xem chi tiết</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. CHI TIẾT SẢN PHẨM -->
+    <div id="detail" class="screen">
+      <div class="detail-layout">
+        <div class="img-placeholder" style="height: 320px;">[Bộ ảnh chi tiết sản phẩm]</div>
+        <div>
+          <h2>Smartphone ProMax 256GB</h2>
+          <div class="rating" style="margin: 8px 0;">★★★★★ 4.9/5 (48 đánh giá) • Còn hàng (15)</div>
+          <div class="price" style="font-size: 24px; margin-bottom: 12px;">24.990.000 đ</div>
+          <p style="color: var(--muted); font-size: 14px; line-height: 1.5;">
+            Màn hình OLED 120Hz sắc nét, hiệu năng mạnh mẽ đáp ứng tốt công việc và giải trí.
+          </p>
+          <table class="specs-table">
+            <tr><td>Màn hình</td><td>6.7 inch OLED, 120Hz</td></tr>
+            <tr><td>Vi xử lý</td><td>Chip 8 nhân thế hệ mới</td></tr>
+            <tr><td>RAM / Bộ nhớ</td><td>8GB / 256GB</td></tr>
+            <tr><td>Pin</td><td>5000 mAh, sạc nhanh 45W</td></tr>
+          </table>
+          <button class="btn-primary" onclick="showScreen('cart')">🛒 Thêm vào giỏ hàng</button>
+        </div>
+      </div>
+
+      <div class="review-box">
+        <div class="section-title">Đánh giá sản phẩm</div>
+        <div class="review-item">
+          <strong>Nguyễn Văn A</strong> <span class="rating">★★★★★</span>
+          <p style="font-size: 14px; color: var(--muted); margin-top: 4px;">Sản phẩm đẹp, giao hàng nhanh, đóng gói cẩn thận.</p>
+        </div>
+        <div class="review-item">
+          <strong>Trần Thị B</strong> <span class="rating">★★★★☆</span>
+          <p style="font-size: 14px; color: var(--muted); margin-top: 4px;">Pin trâu, màn hình mượt, rất hài lòng.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. GIỎ HÀNG & THANH TOÁN -->
+    <div id="cart" class="screen">
+      <div class="cart-layout">
+        <div class="panel">
+          <div class="section-title">Giỏ hàng của bạn (2 sản phẩm)</div>
+          <div class="cart-row">
+            <div>
+              <strong>Smartphone ProMax 256GB</strong>
+              <div style="font-size: 13px; color: var(--muted);">24.990.000 đ</div>
+            </div>
+            <div class="qty-ctrl">
+              <button>-</button><span>1</span><button>+</button>
+              <button style="color: #ef4444; margin-left: 8px;">✕</button>
+            </div>
+          </div>
+          <div class="cart-row">
+            <div>
+              <strong>Tai nghe Chống Ồn ANC</strong>
+              <div style="font-size: 13px; color: var(--muted);">3.490.000 đ</div>
+            </div>
+            <div class="qty-ctrl">
+              <button>-</button><span>1</span><button>+</button>
+              <button style="color: #ef4444; margin-left: 8px;">✕</button>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 18px; font-weight: 700;">
+            <span>Tổng cộng:</span>
+            <span class="price">28.480.000 đ</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-title">Thông tin thanh toán</div>
+          <div class="form-group">
+            <label>Họ và tên người nhận</label>
+            <input type="text" value="Nguyễn Minh Anh" />
+          </div>
+          <div class="form-group">
+            <label>Số điện thoại</label>
+            <input type="text" value="0912 345 678" />
+          </div>
+          <div class="form-group">
+            <label>Địa chỉ giao hàng</label>
+            <input type="text" value="175 Tây Sơn, Đống Đa, Hà Nội" />
+          </div>
+          <div class="form-group">
+            <label>Phương thức thanh toán</label>
+            <select>
+              <option>Thanh toán khi nhận hàng (COD)</option>
+              <option>Chuyển khoản ngân hàng</option>
+            </select>
+          </div>
+          <button class="btn-primary" onclick="alert('Đặt hàng thành công! (Demo Mockup)')">Xác nhận đặt hàng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. TÀI KHOẢN & ĐƠN HÀNG -->
+    <div id="account" class="screen">
+      <div class="panel" style="margin-bottom: 20px;">
+        <div class="section-title">Thông tin tài khoản</div>
+        <p style="font-size: 14px; color: var(--muted);">Họ tên: <strong>Nguyễn Minh Anh</strong> • Email: <strong>minhanh@example.com</strong></p>
+      </div>
+
+      <div class="panel">
+        <div class="section-title">Lịch sử đơn hàng</div>
+        <table class="order-table">
+          <thead>
+            <tr>
+              <th>Mã đơn</th>
+              <th>Ngày đặt</th>
+              <th>Tổng tiền</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#DH1024</td>
+              <td>02/12/2026</td>
+              <td>28.480.000 đ</td>
+              <td><span class="status-pill">Đang giao hàng</span></td>
+            </tr>
+            <tr>
+              <td>#DH0981</td>
+              <td>15/11/2026</td>
+              <td>7.290.000 đ</td>
+              <td><span class="status-pill">Hoàn thành</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nút Chat hỗ trợ -->
+  <div class="chat-widget" onclick="alert('Mở hộp thoại Chat hỗ trợ trực tuyến!')">
+    💬 Hỗ trợ trực tuyến
+  </div>
+
+  <script>
+    function showScreen(id, btn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
+
