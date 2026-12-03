@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartWardrobe AI - Mockup Hệ thống Gợi ý Trang phục</title>
+  <style>
+    :root {
+      --primary: #6d28d9;
+      --primary-light: #ede9fe;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); }
+
+    /* Top Bar */
+    .mockup-bar {
+      background: #0f172a; color: #fff; padding: 10px 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .mockup-bar span { font-size: 13px; color: #94a3b8; }
+    .tab-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #1e293b; color: #cbd5e1; border: 1px solid #334155;
+      padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: 0.2s;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Header */
+    header {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 14px 28px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .logo { font-size: 20px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+    .weather-pill {
+      background: var(--primary-light); color: var(--primary); padding: 6px 14px;
+      border-radius: 999px; font-size: 13px; font-weight: 600;
+    }
+
+    .container { max-width: 1140px; margin: 24px auto; padding: 0 20px; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .section-title { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+
+    /* Guide Banner */
+    .guide-box {
+      background: linear-gradient(135deg, #4c1d95, #7c3aed); color: #fff;
+      border-radius: 14px; padding: 20px 24px; margin-bottom: 22px;
+    }
+    .guide-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+    .guide-step {
+      background: rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 12px; font-size: 13px;
+    }
+    .guide-step strong { display: block; margin-bottom: 4px; font-size: 14px; }
+
+    /* Context Bar */
+    .context-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; margin-bottom: 20px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    }
+    .context-bar select {
+      padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
+    }
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none; padding: 9px 18px;
+      border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+    }
+    .btn-outline {
+      background: #fff; border: 1px solid var(--border); padding: 8px 12px;
+      border-radius: 8px; cursor: pointer; font-size: 13px;
+    }
+
+    /* Outfit Cards */
+    .outfit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+    .outfit-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .score-badge {
+      display: inline-block; background: #dcfce7; color: var(--green);
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .items-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    .item-slot {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 6px; text-align: center;
+    }
+    .item-slot svg { width: 56px; height: 56px; margin-bottom: 6px; }
+    .item-slot span { display: block; font-size: 11px; color: var(--text); font-weight: 500; }
+
+    /* Wardrobe Simulation */
+    .filter-pills { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .pill {
+      background: var(--card); border: 1px solid var(--border); padding: 6px 14px;
+      border-radius: 999px; font-size: 13px; cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .wardrobe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+    .cloth-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .cloth-art {
+      height: 130px; background: #f1f5f9; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cloth-art svg { width: 84px; height: 84px; }
+    .tag {
+      display: inline-block; background: #f1f5f9; font-size: 11px; padding: 3px 8px;
+      border-radius: 6px; margin-right: 4px; color: var(--muted);
+    }
+    .tag.ready { background: #dcfce7; color: var(--green); }
+    .tag.washing { background: #fef3c7; color: var(--amber); }
+
+    /* Stats */
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+
+    @media (max-width: 768px) {
+      .guide-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mockup-bar">
+    <span>👔 <strong>SmartWardrobe AI</strong> — Mockup Hệ thống Gợi ý Trang phục Cá nhân</span>
+    <div class="tab-btns">
+      <button class="tab-btn active" onclick="showScreen('suggest', this)">1. Gợi ý & Hướng dẫn</button>
+      <button class="tab-btn" onclick="showScreen('wardrobe', this)">2. Mô phỏng Tủ đồ</button>
+      <button class="tab-btn" onclick="showScreen('stats', this)">3. Lịch sử & Hiệu quả</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="logo">✨ SmartWardrobe AI</div>
+    <div class="weather-pill">🌤️ Hà Nội: 24°C • Mát mẻ</div>
+  </header>
+
+  <div class="container">
+    <!-- 1. GỢI Ý HÔM NAY & HƯỚNG DẪN -->
+    <div id="suggest" class="screen active">
+      <div class="guide-box">
+        <div style="font-size: 16px; font-weight: 700;">📖 Hướng dẫn sử dụng nhanh (Tối ưu thời gian chọn đồ)</div>
+        <div class="guide-steps">
+          <div class="guide-step">
+            <strong>Bước 1: Số hóa tủ đồ</strong>
+            Chụp & thêm quần áo vào mục "Mô phỏng Tủ đồ", hệ thống tự gắn nhãn loại & màu sắc.
+          </div>
+          <div class="guide-step">
+            <strong>Bước 2: Chọn ngữ cảnh</strong>
+            Chọn dịp sử dụng (Đi học, Đi làm, Đi chơi), thời tiết được cập nhật tự động.
+          </div>
+          <div class="guide-step">
+            <strong>Bước 3: Chọn nhanh trong 18 giây</strong>
+            Nhấn "Chọn mặc" bộ ưng ý nhất hoặc "Đổi" để hệ thống học sở thích của bạn.
+          </div>
+        </div>
+      </div>
+
+      <div class="context-bar">
+        <strong>Dịp sử dụng hôm nay:</strong>
+        <select id="occasionSelect">
+          <option value="work">Đi học / Đi làm (Lịch sự)</option>
+          <option value="casual">Đi chơi / Cà phê (Năng động)</option>
+        </select>
+        <button class="btn-primary" onclick="alert('Đã tính toán lại Top 3 bộ trang phục phù hợp nhất!')">✨ Gợi ý ngay</button>
+      </div>
+
+      <div class="section-title">Top 3 bộ trang phục gợi ý cho bạn</div>
+      <div class="outfit-grid">
+        <!-- Outfit 1 -->
+        <div class="outfit-card">
+          <span class="score-badge">Độ phù hợp: 96%</span>
+          <h4>Tối giản Công sở</h4>
+          <div class="items-preview">
+            <div class="item-slot">
+              <svg viewBox="0 0 64 64"><path d="M20 12 L26 8 L38 8 L44 12 L54 20 L48 30 L42 26 L42 54 L22 54 L22 26 L16 30 L10 20 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><path d="M26 8 L32 16 L38 8" fill="none" stroke="#94a3b8" stroke-width="2"/></svg>
+              <span>Sơ mi trắng</span>
+            </div>
+            <div class="item-slot">
+              <svg viewBox="0 0 64 64"><path d="M20 10 L44 10 L46 56 L35 56 L32 30 L29 56 L18 56 Z" fill="#1e293b"/></svg>
+              <span>Quần tây đen</span>
+            </div>
+            <div class="item-slot">
+              <svg viewBox="0 0 64 64"><path d="M12 40 L24 28 L34 34 L50 38 L52 46 L12 46 Z" fill="#f8fafc" stroke="#64748b" stroke-width="2"/></svg>
+              <span>Sneaker trắng</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-primary" style="flex:1;" onclick="alert('Đã chọn mặc bộ Tối giản Công sở!')">✓ Chọn mặc</button>
+            <button class="btn-outline" onclick="alert('Đã ghi nhận bỏ qua để tinh chỉnh gợi ý!')">↻ Đổi</button>
+          </div>
+        </div>
+
+        <!-- Outfit 2 -->
+        <div class="outfit-card">
+          <span class="score-badge">Độ phù hợp: 91%</span>
+          <h4>Năng động Hàng ngày</h4>
+          <div class="items-preview">
+            <div class="item-slot">
+              <svg viewBox="0 0 64 64"><path d="M20 12 L26 8 L38 8 L44 12 L54 20 L48 30 L42 26 L42 54 L22 54 L22 26 L16 30 L10 20 Z" fill="#2563eb"/></svg>
+              <span>Áo Polo xanh</span>
+            </div>
+            <div class="item-slot">
+              <svg viewBox="0 0 64 64"><path d="M20 10 L44 10 L46 56 L35 56 L32 30 L29 56 L18 56 Z" fill="#3b82f6"/></svg>
+              <span>Quần Jeans</span>
+            </div>
+            <div class="item-slot">
+              <svg viewBox="0 0 64 64"><path d="M12 40 L24 28 L34 34 L50 38 L52 46 L12 46 Z" fill="#0f172a"/></svg>
+              <span>Giày thể thao</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-primary" style="flex:1;" onclick="alert('Đã chọn mặc bộ Năng động!')">✓ Chọn mặc</button>
+            <button class="btn-outline" onclick="alert('Đã ghi nhận bỏ qua!')">↻ Đổi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. MÔ PHỎNG TỦ ĐỒ CÁ NHÂN -->
+    <div id="wardrobe" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+        <div class="section-title" style="margin:0;">Mô phỏng Tủ đồ cá nhân (6 món tiêu biểu)</div>
+        <button class="btn-primary" onclick="alert('Mở màn hình chụp ảnh / tải ảnh trang phục mới!')">+ Thêm trang phục</button>
+      </div>
+
+      <div class="filter-pills">
+        <div class="pill active">Tất cả</div>
+        <div class="pill">👕 Áo</div>
+        <div class="pill">👖 Quần</div>
+        <div class="pill">🧥 Áo khoác</div>
+        <div class="pill">👟 Giày</div>
+      </div>
+
+      <div class="wardrobe-grid">
+        <div class="cloth-card">
+          <div class="cloth-art">
+            <svg viewBox="0 0 64 64"><path d="M20 12 L26 8 L38 8 L44 12 L54 20 L48 30 L42 26 L42 54 L22 54 L22 26 L16 30 L10 20 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><path d="M26 8 L32 16 L38 8" fill="none" stroke="#94a3b8" stroke-width="2"/></svg>
+          </div>
+          <strong>Áo sơ mi trắng Oxford</strong>
+          <div><span class="tag">Áo</span><span class="tag">Đi làm</span><span class="tag ready">Sẵn sàng</span></div>
+        </div>
+
+        <div class="cloth-card">
+          <div class="cloth-art">
+            <svg viewBox="0 0 64 64"><path d="M20 12 L26 8 L38 8 L44 12 L54 20 L48 30 L42 26 L42 54 L22 54 L22 26 L16 30 L10 20 Z" fill="#2563eb"/></svg>
+          </div>
+          <strong>Áo Polo xanh Navy</strong>
+          <div><span class="tag">Áo</span><span class="tag">Đi chơi</span><span class="tag ready">Sẵn sàng</span></div>
+        </div>
+
+        <div class="cloth-card">
+          <div class="cloth-art">
+            <svg viewBox="0 0 64 64"><path d="M20 10 L44 10 L46 56 L35 56 L32 30 L29 56 L18 56 Z" fill="#1e293b"/></svg>
+          </div>
+          <strong>Quần tây đen ống suông</strong>
+          <div><span class="tag">Quần</span><span class="tag">Công sở</span><span class="tag ready">Sẵn sàng</span></div>
+        </div>
+
+        <div class="cloth-card">
+          <div class="cloth-art">
+            <svg viewBox="0 0 64 64"><path d="M20 10 L44 10 L46 56 L35 56 L32 30 L29 56 L18 56 Z" fill="#3b82f6"/></svg>
+          </div>
+          <strong>Quần Jeans xanh</strong>
+          <div><span class="tag">Quần</span><span class="tag">Năng động</span><span class="tag ready">Sẵn sàng</span></div>
+        </div>
+
+        <div class="cloth-card">
+          <div class="cloth-art">
+            <svg viewBox="0 0 64 64"><path d="M18 12 L26 8 L38 8 L46 12 L56 22 L50 32 L44 26 L44 54 L20 54 L20 26 L14 32 L8 22 Z" fill="#60a5fa" stroke="#2563eb" stroke-width="2"/></svg>
+          </div>
+          <strong>Áo khoác Denim</strong>
+          <div><span class="tag">Áo khoác</span><span class="tag washing">Đang giặt</span></div>
+        </div>
+
+        <div class="cloth-card">
+          <div class="cloth-art">
+            <svg viewBox="0 0 64 64"><path d="M12 40 L24 28 L34 34 L50 38 L52 46 L12 46 Z" fill="#f8fafc" stroke="#64748b" stroke-width="2"/></svg>
+          </div>
+          <strong>Giày Sneaker trắng</strong>
+          <div><span class="tag">Giày</span><span class="tag">Đa dụng</span><span class="tag ready">Sẵn sàng</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. LỊCH SỬ & HIỆU QUẢ -->
+    <div id="stats" class="screen">
+      <div class="panel">
+        <div class="section-title">Thống kê hiệu quả tối ưu thời gian</div>
+        <p style="font-size:14px; color:var(--muted); margin-bottom:14px;">
+          Thời gian chọn đồ trung bình: <strong style="color:var(--primary)">18 giây/ngày</strong> (giảm 75% so với trước khi sử dụng hệ thống).
+        </p>
+        <table>
+          <thead>
+            <tr><th>Ngày</th><th>Dịp</th><th>Bộ trang phục đã chọn</th><th>Đánh giá</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>03/12/2026</td><td>Đi làm</td><td>Áo sơ mi trắng + Quần tây đen + Sneaker</td><td>👍 Thích</td></tr>
+            <tr><td>02/12/2026</td><td>Đi chơi</td><td>Áo Polo xanh + Quần Jeans + Giày thể thao</td><td>👍 Thích</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showScreen(id, btn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
