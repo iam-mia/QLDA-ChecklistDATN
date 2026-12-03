@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockup UI - Hệ thống Quản lý Quán ăn</title>
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green: #16a34a;
+      --blue: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); }
+
+    /* Top Switcher */
+    .mockup-bar {
+      background: #0f172a; color: #fff; padding: 10px 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .mockup-bar span { font-size: 13px; color: #94a3b8; }
+    .tab-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #1e293b; color: #cbd5e1; border: 1px solid #334155;
+      padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Header */
+    header {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 14px 28px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-size: 20px; font-weight: 700; color: var(--primary); }
+    .user-info { font-size: 14px; color: var(--muted); }
+
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 20px; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .section-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+
+    /* 1. Sơ đồ bàn */
+    .legend { display: flex; gap: 16px; margin-bottom: 18px; font-size: 13px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+    .table-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+    .table-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 12px;
+      padding: 18px; cursor: pointer; transition: 0.2s;
+    }
+    .table-card.empty { border-color: #bbf7d0; background: #f0fdf4; }
+    .table-card.busy { border-color: #fed7aa; background: #fff7ed; }
+    .table-name { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .table-status { font-size: 13px; font-weight: 600; }
+    .empty .table-status { color: var(--green); }
+    .busy .table-status { color: var(--primary); }
+
+    /* 2. Gọi món */
+    .order-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 12px; }
+    .menu-item {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; cursor: pointer;
+    }
+    .menu-item:hover { border-color: var(--primary); }
+    .price { color: var(--primary); font-weight: 700; margin-top: 4px; font-size: 14px; }
+    .order-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px;
+    }
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none; padding: 10px 16px;
+      border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%; margin-top: 12px;
+    }
+    .btn-blue {
+      background: var(--blue); color: #fff; border: none; padding: 7px 12px;
+      border-radius: 6px; cursor: pointer; font-size: 13px;
+    }
+
+    /* 3. Bếp */
+    .kds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .kds-card {
+      background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--primary);
+      border-radius: 10px; padding: 16px;
+    }
+
+    /* 4. Thống kê */
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .stat-val { font-size: 24px; font-weight: 700; color: var(--primary); margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+
+    @media (max-width: 768px) {
+      .order-layout, .stats-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mockup-bar">
+    <span>🍽️ <strong>Mockup UI</strong> — Hệ thống Quản lý Quán ăn</span>
+    <div class="tab-btns">
+      <button class="tab-btn active" onclick="showScreen('tables', this)">1. Sơ đồ bàn</button>
+      <button class="tab-btn" onclick="showScreen('order', this)">2. Gọi món & Thanh toán</button>
+      <button class="tab-btn" onclick="showScreen('kitchen', this)">3. Màn hình Bếp</button>
+      <button class="tab-btn" onclick="showScreen('admin', this)">4. Quản lý & Doanh thu</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="logo">Quán Ăn Ngon POS</div>
+    <div class="user-info">Nhân viên: <strong>Trần Văn Nam (Thu ngân)</strong></div>
+  </header>
+
+  <div class="container">
+    <!-- 1. SƠ ĐỒ BÀN -->
+    <div id="tables" class="screen active">
+      <div class="section-title">Sơ đồ bàn ăn (Khu vực Tầng 1)</div>
+      <div class="legend">
+        <div><span class="dot" style="background: var(--green);"></span>Bàn trống (4)</div>
+        <div><span class="dot" style="background: var(--primary);"></span>Đang phục vụ (2)</div>
+      </div>
+      <div class="table-grid">
+        <div class="table-card busy" onclick="showScreen('order')">
+          <div class="table-name">Bàn 01</div>
+          <div class="table-status">Đang phục vụ</div>
+          <div style="font-size: 13px; color: var(--muted); margin-top: 6px;">Tạm tính: 485.000 đ</div>
+        </div>
+        <div class="table-card empty" onclick="showScreen('order')">
+          <div class="table-name">Bàn 02</div>
+          <div class="table-status">Trống</div>
+          <div style="font-size: 13px; color: var(--muted); margin-top: 6px;">4 chỗ ngồi</div>
+        </div>
+        <div class="table-card busy" onclick="showScreen('order')">
+          <div class="table-name">Bàn 03</div>
+          <div class="table-status">Đang phục vụ</div>
+          <div style="font-size: 13px; color: var(--muted); margin-top: 6px;">Tạm tính: 320.000 đ</div>
+        </div>
+        <div class="table-card empty" onclick="showScreen('order')">
+          <div class="table-name">Bàn 04</div>
+          <div class="table-status">Trống</div>
+          <div style="font-size: 13px; color: var(--muted); margin-top: 6px;">6 chỗ ngồi</div>
+        </div>
+        <div class="table-card empty" onclick="showScreen('order')">
+          <div class="table-name">Bàn 05</div>
+          <div class="table-status">Trống</div>
+          <div style="font-size: 13px; color: var(--muted); margin-top: 6px;">4 chỗ ngồi</div>
+        </div>
+        <div class="table-card empty" onclick="showScreen('order')">
+          <div class="table-name">Bàn 06</div>
+          <div class="table-status">Trống</div>
+          <div style="font-size: 13px; color: var(--muted); margin-top: 6px;">8 chỗ ngồi</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. GỌI MÓN & THANH TOÁN -->
+    <div id="order" class="screen">
+      <div class="order-layout">
+        <div class="panel">
+          <div class="section-title">Thực đơn quán</div>
+          <input type="text" placeholder="Tìm nhanh tên món..." style="width:100%; padding:8px 12px; border:1px solid var(--border); border-radius:8px;" />
+          <div class="menu-grid">
+            <div class="menu-item">
+              <strong>Lẩu Thái Hải Sản</strong>
+              <div class="price">290.000 đ</div>
+            </div>
+            <div class="menu-item">
+              <strong>Cơm Chiên Dương Châu</strong>
+              <div class="price">65.000 đ</div>
+            </div>
+            <div class="menu-item">
+              <strong>Gà Nướng Mật Ong</strong>
+              <div class="price">180.000 đ</div>
+            </div>
+            <div class="menu-item">
+              <strong>Trà Đào Cam Sả</strong>
+              <div class="price">35.000 đ</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-title">Đơn hàng — Bàn 01</div>
+          <div class="order-row">
+            <div><strong>Lẩu Thái Hải Sản</strong><br><small style="color:var(--muted)">Ghi chú: Ít cay</small></div>
+            <div>x1 — 290.000 đ</div>
+          </div>
+          <div class="order-row">
+            <div><strong>Cơm Chiên Dương Châu</strong></div>
+            <div>x2 — 130.000 đ</div>
+          </div>
+          <div class="order-row">
+            <div><strong>Trà Đào Cam Sả</strong></div>
+            <div>x2 — 70.000 đ</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:16px; font-weight:700; font-size:17px;">
+            <span>Tổng tiền:</span>
+            <span style="color:var(--primary)">490.000 đ</span>
+          </div>
+          <button class="btn-primary" onclick="alert('Đã gửi đơn xuống Bếp!')">Gửi Bếp chế biến</button>
+          <button class="btn-primary" style="background: var(--green);" onclick="alert('Thanh toán thành công! Bàn 01 đã trống.')">Thanh toán & In hóa đơn</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. MÀN HÌNH BẾP -->
+    <div id="kitchen" class="screen">
+      <div class="section-title">Màn hình Bếp — Danh sách món chờ chế biến</div>
+      <div class="kds-grid">
+        <div class="kds-card">
+          <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <strong>Bàn 01</strong>
+            <span style="font-size:12px; color:var(--muted)">12:15 (3 phút trước)</span>
+          </div>
+          <div class="order-row">
+            <span><strong>1x Lẩu Thái Hải Sản</strong> (Ít cay)</span>
+            <button class="btn-blue" onclick="alert('Đã xong món!')">Xong</button>
+          </div>
+          <div class="order-row">
+            <span><strong>2x Cơm Chiên Dương Châu</strong></span>
+            <button class="btn-blue" onclick="alert('Đã xong món!')">Xong</button>
+          </div>
+        </div>
+
+        <div class="kds-card">
+          <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <strong>Bàn 03</strong>
+            <span style="font-size:12px; color:var(--muted)">12:17 (1 phút trước)</span>
+          </div>
+          <div class="order-row">
+            <span><strong>1x Gà Nướng Mật Ong</strong></span>
+            <button class="btn-blue" onclick="alert('Đã xong món!')">Xong</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. QUẢN LÝ & DOANH THU -->
+    <div id="admin" class="screen">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div style="font-size:13px; color:var(--muted)">Doanh thu hôm nay</div>
+          <div class="stat-val">8.450.000 đ</div>
+        </div>
+        <div class="stat-box">
+          <div style="font-size:13px; color:var(--muted)">Tổng số hóa đơn</div>
+          <div class="stat-val">24 đơn</div>
+        </div>
+        <div class="stat-box">
+          <div style="font-size:13px; color:var(--muted)">Món bán chạy nhất</div>
+          <div class="stat-val" style="font-size:18px;">Lẩu Thái Hải Sản</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-title">Lịch sử hóa đơn gần đây</div>
+        <table>
+          <thead>
+            <tr><th>Mã HĐ</th><th>Bàn</th><th>Thời gian</th><th>Tổng tiền</th><th>Thanh toán</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>#HD105</td><td>Bàn 02</td><td>11:45</td><td>540.000 đ</td><td>Chuyển khoản QR</td></tr>
+            <tr><td>#HD104</td><td>Bàn 05</td><td>11:20</td><td>310.000 đ</td><td>Tiền mặt</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showScreen(id, btn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
+
